@@ -1,0 +1,46 @@
+[
+  {
+    "id": "intro",
+    "start": 0
+  },
+  {
+    "id": "why",
+    "start": 7.7
+  },
+  {
+    "id": "ways",
+    "start": 22.1
+  },
+  {
+    "id": "guide",
+    "start": 35.7
+  },
+  {
+    "id": "import",
+    "start": 47
+  },
+  {
+    "id": "status",
+    "start": 64.8
+  },
+  {
+    "id": "relay",
+    "start": 78.7
+  },
+  {
+    "id": "paste",
+    "start": 93.8
+  },
+  {
+    "id": "claude",
+    "start": 105.1
+  },
+  {
+    "id": "actions",
+    "start": 122.7
+  },
+  {
+    "id": "outro",
+    "start": 134.3
+  }
+]
