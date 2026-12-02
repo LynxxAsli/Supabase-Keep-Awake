@@ -33,7 +33,12 @@ jobs:
       - name: Send a little data
         env:
           KEEPALIVE_TARGETS: ${{ secrets.KEEPALIVE_TARGETS }}
-        run: node scripts/ping.mjs
+        run: |
+          if [ -z "$KEEPALIVE_TARGETS" ]; then
+            echo "::notice::No KEEPALIVE_TARGETS secret yet, so nothing to ping. Add it under Settings -> Secrets and variables -> Actions."
+            exit 0
+          fi
+          node scripts/ping.mjs
 
       # GitHub turns off scheduled workflows after 60 days without repo activity. On the 1st and 15th of each
       # month this records the date in .github/heartbeat.txt and commits it, so the schedule keeps running.
