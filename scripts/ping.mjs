@@ -65,4 +65,4 @@ for (const t of targets) {
 }
 
 console.log(`\n${targets.length - failed}/${targets.length} project(s) OK`)
-process.exit(failed ? 1 : 0)
+process.exitCode = failed ? 1 : 0 // not process.exit(): on Windows that can crash while fetch is still closing
