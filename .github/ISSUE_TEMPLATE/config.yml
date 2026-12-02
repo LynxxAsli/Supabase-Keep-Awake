@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 📖 Guide and docs
+    url: https://supabasekeepawake.vercel.app/guide
+    about: Step-by-step setup and troubleshooting. Most questions are answered here.
+  - name: 🔒 Report a security problem
+    url: https://github.com/LynxxAsli/Supabase-Keep-Awake/security/advisories/new
+    about: Please report vulnerabilities privately, not as a public issue.

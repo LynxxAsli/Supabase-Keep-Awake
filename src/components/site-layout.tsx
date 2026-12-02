@@ -6,7 +6,7 @@ import { GithubIcon } from "@/components/github-icon"
 import { Logo } from "@/components/logo"
 import { Button } from "@/components/ui/button"
 import { useTheme } from "@/hooks/use-theme"
-import { REPO_URL } from "@/lib/site"
+import { AUTHOR, REPO_URL } from "@/lib/site"
 import { cn } from "@/lib/utils"
 
 const NAV = [
@@ -137,7 +137,11 @@ export function SiteLayout() {
         <div className="flex flex-col gap-4 border-t pt-6 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p>
             Free and open source (MIT). Made for students and hobby builders on the Supabase free plan.
-            <br className="hidden sm:block" /> Not affiliated with Supabase.
+            <br className="hidden sm:block" /> Built by{" "}
+            <a href={AUTHOR.url} target="_blank" rel="noreferrer" className="font-medium text-foreground hover:underline">
+              {AUTHOR.name}
+            </a>
+            . Not affiliated with Supabase.
           </p>
           <div className="flex gap-4">
             <Link to="/docs" className="hover:text-foreground">

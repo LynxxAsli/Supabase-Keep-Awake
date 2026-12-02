@@ -3,7 +3,33 @@
   "private": true,
   "version": "1.0.0",
   "description": "Keep free-tier Supabase projects awake by sending a little data every day.",
+  "author": {
+    "name": "John Astley Acer",
+    "url": "https://github.com/LynxxAsli"
+  },
   "license": "MIT",
+  "homepage": "https://supabasekeepawake.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LynxxAsli/Supabase-Keep-Awake.git"
+  },
+  "bugs": {
+    "url": "https://github.com/LynxxAsli/Supabase-Keep-Awake/issues"
+  },
+  "keywords": [
+    "supabase",
+    "keep-alive",
+    "free-tier",
+    "pause",
+    "pg_cron",
+    "pg_net",
+    "github-actions",
+    "mcp",
+    "cli"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
   "type": "module",
   "scripts": {
     "dev": "vite",

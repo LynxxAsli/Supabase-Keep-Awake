@@ -9,6 +9,11 @@ or hackathon project is still up when someone finally opens it.
 
 **Free · open source · no sign-up · no server of ours**
 
+[![License: MIT](https://img.shields.io/github/license/LynxxAsli/Supabase-Keep-Awake?color=blue)](LICENSE)
+[![CI](https://github.com/LynxxAsli/Supabase-Keep-Awake/actions/workflows/ci.yml/badge.svg)](https://github.com/LynxxAsli/Supabase-Keep-Awake/actions/workflows/ci.yml)
+[![Website](https://img.shields.io/website?url=https%3A%2F%2Fsupabasekeepawake.vercel.app&label=website)](https://supabasekeepawake.vercel.app)
+[![GitHub stars](https://img.shields.io/github/stars/LynxxAsli/Supabase-Keep-Awake?style=social)](https://github.com/LynxxAsli/Supabase-Keep-Awake/stargazers)
+
 [**🌐 Open the website**](https://supabasekeepawake.vercel.app) · [**▶ Watch the tutorial**](docs/media/tutorial.mp4) · [Guide](#-quick-start) · [Domino relay](#-the-domino-relay-fully-automatic) · [Claude & MCP](#-let-claude-do-it) · [FAQ](#-faq)
 
 <a href="docs/media/tutorial.mp4"><img src="docs/media/tutorial-preview.gif" alt="Importing three Supabase projects and pinging them all" width="820" /></a>
@@ -258,11 +263,21 @@ supabase/keep-alive.sql   the base SQL  (regenerate: node scripts/ping.mjs --sql
 ## 🤝 Contributing
 
 Issues and pull requests are welcome, especially new ways to send the ping, translations, and docs fixes.
-If you change the UI, run `npm run media` so the screenshots and video stay current.
+Read [CONTRIBUTING.md](CONTRIBUTING.md) first, and please follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+Found a security problem? See [SECURITY.md](SECURITY.md) instead of opening a public issue.
+Release notes are in [CHANGELOG.md](CHANGELOG.md).
+
+If this saved your demo, a ⭐ on the repo helps other students find it.
+
+## 👤 Author
+
+**John Astley Acer** · [@LynxxAsli](https://github.com/LynxxAsli)
+
+Created and maintained by John Astley Acer.
 
 ## ⚖️ Fair use
 
 This keeps *your own* small projects reachable. Please don't use it to keep large numbers of idle projects alive;
 that costs Supabase real resources, and it's why the limits exist. Not affiliated with Supabase.
 
-MIT © Sending Little Data contributors
+[MIT](LICENSE) © 2026 John Astley Acer

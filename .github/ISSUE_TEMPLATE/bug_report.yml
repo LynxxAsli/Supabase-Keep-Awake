@@ -1,0 +1,43 @@
+name: Bug report
+description: Something doesn't work as described
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! **Never paste a secret key, password or access token here.** Public (`anon` / `sb_publishable_…`) keys are fine to leave out too.
+  - type: dropdown
+    id: way
+    attributes:
+      label: Which way were you using?
+      options:
+        - Domino relay (pg_cron + pg_net)
+        - GitHub Actions workflow
+        - Forked repo workflow
+        - MCP server / AI prompt
+        - CLI (scripts/ping.mjs)
+        - Website (Ping now / Set up / Guide)
+        - Setup SQL
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you expected, and what you saw instead. Include the exact error message.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. ...
+        2. ...
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      placeholder: "e.g. Chrome 131 on Windows 11, Node 22, Claude Code"

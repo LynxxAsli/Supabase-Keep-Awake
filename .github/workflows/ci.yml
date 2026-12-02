@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Type-check and build the website
+        run: npm run build
+      - name: Generated SQL is up to date
+        run: |
+          node scripts/ping.mjs --sql > /tmp/keep-alive.sql
+          diff -u supabase/keep-alive.sql /tmp/keep-alive.sql || (echo "::error::Run: node scripts/ping.mjs --sql > supabase/keep-alive.sql" && exit 1)
+      - name: MCP server starts and lists its tools
+        run: |
+          printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"ci","version":"1"}}}' '{"jsonrpc":"2.0","id":2,"method":"tools/list"}' \
+            | timeout 10 node mcp/server.mjs | grep -q keepalive_ping
