@@ -38,7 +38,8 @@
     "typecheck": "tsc -b --noEmit",
     "ping": "node scripts/ping.mjs",
     "mcp": "node mcp/server.mjs",
-    "media": "node scripts/tutorial/record.mjs"
+    "media": "node scripts/tutorial/record.mjs",
+    "social": "node scripts/social-preview.mjs"
   },
   "dependencies": {
     "@fontsource/manrope": "^5.3.0",
