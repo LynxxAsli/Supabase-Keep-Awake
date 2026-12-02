@@ -487,7 +487,7 @@ const SCENES = [
       await d.caption(null)
       await d.chapter(null)
       await d.card(
-        `<div class="mark"></div><h1>That's it.</h1><p>Free &amp; open source · made for students<br/><b style="color:#f1f1ee">github.com/LynxxAsli/supabase-keep-awake</b></p>`,
+        `<div class="mark"></div><h1>That's it.</h1><p>Free &amp; open source · made for students<br/><b style="color:#f1f1ee">github.com/LynxxAsli/Supabase-Keep-Awake</b></p>`,
       )
     },
   },

@@ -9,7 +9,7 @@ or hackathon project is still up when someone finally opens it.
 
 **Free · open source · no sign-up · no server of ours**
 
-[**▶ Watch the 2-minute tutorial**](docs/media/tutorial.mp4) · [Guide](#-quick-start) · [Domino relay](#-the-domino-relay-fully-automatic) · [Claude & MCP](#-let-claude-do-it) · [FAQ](#-faq)
+[**🌐 Open the website**](https://supabasekeepawake.vercel.app) · [**▶ Watch the tutorial**](docs/media/tutorial.mp4) · [Guide](#-quick-start) · [Domino relay](#-the-domino-relay-fully-automatic) · [Claude & MCP](#-let-claude-do-it) · [FAQ](#-faq)
 
 <a href="docs/media/tutorial.mp4"><img src="docs/media/tutorial-preview.gif" alt="Importing three Supabase projects and pinging them all" width="820" /></a>
 
@@ -132,8 +132,8 @@ SQL (as a migration if your repo has `supabase/migrations`), writes the workflow
 **MCP server.** Install it once and just ask:
 
 ```bash
-git clone https://github.com/LynxxAsli/supabase-keep-awake.git
-claude mcp add sending-little-data -- node /absolute/path/to/supabase-keep-awake/mcp/server.mjs
+git clone https://github.com/LynxxAsli/Supabase-Keep-Awake.git
+claude mcp add sending-little-data -- node /absolute/path/to/Supabase-Keep-Awake/mcp/server.mjs
 ```
 
 Claude Desktop, Cursor, Windsurf or VS Code: add this to the client's MCP config. The `env` is optional: with it,
@@ -144,7 +144,7 @@ your keys never appear in the chat.
   "mcpServers": {
     "sending-little-data": {
       "command": "node",
-      "args": ["/absolute/path/to/supabase-keep-awake/mcp/server.mjs"],
+      "args": ["/absolute/path/to/Supabase-Keep-Awake/mcp/server.mjs"],
       "env": { "KEEPALIVE_TARGETS": "[{\"name\":\"my-app\",\"url\":\"https://xxxx.supabase.co\",\"key\":\"<anon key>\"}]" }
     }
   }
