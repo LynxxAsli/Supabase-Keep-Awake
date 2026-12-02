@@ -189,8 +189,23 @@ export function buildRelaySql(targets, options = {}) {
 -- Run in: SQL Editor -> New query -> Run. Safe to run again (the target list is replaced).
 -- ============================================================================================
 
-create extension if not exists pg_net with schema extensions;
-create extension if not exists pg_cron with schema pg_catalog;
+-- Supabase has both extensions. A plain Postgres (local tests, CI) may not: then everything else is still
+-- installed and the relay simply stays inactive there, instead of the whole script failing.
+do $ext$
+begin
+  if exists (select 1 from pg_available_extensions where name = 'pg_net') then
+    create schema if not exists extensions;
+    create extension if not exists pg_net with schema extensions;
+  else
+    raise notice 'pg_net is not available here: the relay is installed but cannot send pings';
+  end if;
+  if exists (select 1 from pg_available_extensions where name = 'pg_cron') then
+    create extension if not exists pg_cron with schema pg_catalog;
+  else
+    raise notice 'pg_cron is not available here: no daily schedule';
+  end if;
+end
+$ext$;
 
 -- The projects to wake. Locked like keep_alive: RLS on, no policies, so the API can't read the keys.
 create table if not exists public.${TABLE}_targets (
@@ -217,6 +232,9 @@ declare
   t record;
   n int := 0;
 begin
+  if to_regnamespace('net') is null then
+    return 0; -- pg_net isn't installed here (e.g. a local test database): nothing to send with
+  end if;
   for t in select * from public.${TABLE}_targets where enabled loop
     perform net.http_post(
       url := rtrim(t.url, '/') || '/rest/v1/rpc/${RPC_PING}',
@@ -253,9 +271,15 @@ create trigger keep_alive_cascade
   after insert on public.${TABLE}
   for each row execute function public.keep_alive_cascade();
 
--- The schedule (UTC). Replaces any earlier copy of the job.
-select cron.unschedule(jobid) from cron.job where jobname = 'keep-alive-relay';
-select cron.schedule('keep-alive-relay', '${cron}', $job$ select public.keep_alive_relay(); $job$);
+-- The schedule (UTC). Replaces any earlier copy of the job. Skipped where pg_cron isn't installed.
+do $sched$
+begin
+  if to_regnamespace('cron') is not null then
+    perform cron.unschedule(jobid) from cron.job where jobname = 'keep-alive-relay';
+    perform cron.schedule('keep-alive-relay', '${cron}', $job$ select public.keep_alive_relay(); $job$);
+  end if;
+end
+$sched$;
 
 -- Check it:   select * from cron.job_run_details order by start_time desc limit 5;
 --             select id, status_code, content from net._http_response order by id desc limit 5;
